@@ -18,3 +18,14 @@ app.get('/', (req, res) => {
 app.listen(PORT, ()=> {
     console.log(`Server is running on port ${PORT}`)
 })
+
+app.get('/api/user/:id', (req, res) => {
+    const userId = req.params.id;
+    res.json({
+        userId: userId,
+    message: `User with ID ${userId} found.`})
+})
+
+app.get('/api/greeting', (req, res) => {
+  res.json({ message: 'Hello from your API!' });
+});
